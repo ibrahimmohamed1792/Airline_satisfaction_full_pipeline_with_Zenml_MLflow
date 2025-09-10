@@ -1,4 +1,4 @@
-from zenml.steps import BaseParameters
+from pydantic import BaseModel
 
-class modelNameConfig(BaseParameters):
+class modelNameConfig(BaseModel):
     model_name:str="LogisticRegression"
