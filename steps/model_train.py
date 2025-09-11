@@ -5,8 +5,14 @@ from src.model_dev import Log_reg
 from sklearn.base import ClassifierMixin
 from steps.config import modelNameConfig
 from pandas import Series
+import mlflow
+from zenml.client import Client
 
-@step
+# Get the experiment tracker from the currently active stack
+stack = Client().active_stack
+experiment_tracker = stack.experiment_tracker if stack and stack.experiment_tracker else None
+
+@step(experiment_tracker=experiment_tracker.name)
 def train_model(
     X_train: pd.DataFrame,
     X_test: pd.DataFrame,
@@ -16,6 +22,7 @@ def train_model(
 ) -> ClassifierMixin:
     try:
         if config.model_name == "LogisticRegression":
+            mlflow.sklearn.autolog()
             model = Log_reg()
             trained_model = model.train(X_train, y_train)
             return trained_model

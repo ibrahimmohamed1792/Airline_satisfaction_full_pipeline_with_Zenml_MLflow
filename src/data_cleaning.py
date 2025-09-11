@@ -20,8 +20,8 @@ class DataPreprocessStrategy(DataStrategy):
         Removes columns, fills null values, and one-hot encodes categorical columns.
         """
         try:
-            # Drop the id column
-            data = data.drop(["id"], axis=1)
+            # Drop the id and Unnamed: 0 columns if they exist
+            data = data.drop(columns=["id", "Unnamed: 0"], axis=1, errors='ignore')
 
             # Fill missing 'Arrival Delay in Minutes' with the mean
             if 'Arrival Delay in Minutes' in data.columns:
